@@ -1,0 +1,16 @@
+{
+  "runtime": {"profile": "", "power_profile": "", "fail_if_on_battery": false, "live_stats": "auto"},
+  "model": {"path": "models/Qwen3.5-4B-Q4_K_M.gguf", "alias": "briefer", "chat_template": ""},
+  "server": {"backend": "local", "bin": "bin/llama.cpp/current/llama-server", "host": "127.0.0.1", "port": 8081, "ctx": 32768, "parallel": 1, "device": "none", "gpu_layers": -1, "threads": 4, "threads_batch": 4, "batch": 2048, "ubatch": 256, "flash_attn": "on", "cache_type_k": "q8_0", "cache_type_v": "q8_0", "mlock": false, "mmap": true, "numa": "", "cpu_mask": "", "prio": 0, "poll": 50, "cache_ram": 1024, "ctx_checkpoints": -1, "reasoning": "off", "metrics": true, "start_timeout": 180, "extra_args": []},
+  "phone": {"serial": "", "dir": "/data/local/tmp/llm", "bin": "bin/llama.cpp/android-current/llama-server", "port": 8080},
+  "remote": {"url": "", "api_key_cmd": "", "ssh_host": "", "slot_dir": "llm/slots"},
+  "agent": {"url": "http://10.20.2.98:8090", "key_cmd": "ssh phone cat .agent-key", "ssh_host": "phone"},
+  "sampling": {"temperature": 0, "top_k": 20, "top_p": 0.8, "min_p": 0},
+  "stage": {
+    "map": {"prompt": "prompts/map_email.txt", "note_prompt": "prompts/map_note.txt", "schema": "schemas/digest.json", "grammar": "", "note_grammar": "", "max_tokens": 200, "note_max_tokens": 400, "sampling": {}},
+    "reduce": {"llm_dedupe": true, "prompt": "prompts/reduce_dedupe.txt", "schema": "schemas/dedupe.json", "grammar": "", "max_tokens": 80, "guard": "flag", "fyi_senders": 6, "sampling": {}},
+    "chat": {"context": "plain", "prompt": "prompts/chat.txt", "notes_prompt": "prompts/chat_notes.txt", "plain_prompt": "prompts/chat_plain.txt", "max_tokens": 700, "sampling": {"temperature": 0.3}}
+  },
+  "bench": {"models": ["models/Qwen3.5-4B-Q4_K_M.gguf"], "threads": [4], "ubatch": [256], "n_prompt": 512, "n_gen": 128, "repetitions": 2},
+  "profiles": {}
+}

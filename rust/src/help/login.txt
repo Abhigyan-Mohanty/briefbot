@@ -1,0 +1,7 @@
+usage: brief login [-h] name
+
+positional arguments:
+  name        source name from config.toml, e.g. Gmail
+
+options:
+  -h, --help  show this help message and exit

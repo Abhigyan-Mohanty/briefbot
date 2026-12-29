@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Installed as ~/bin/llm-loop: runs ~/bin/start-llm and restarts it whenever llama-server exits.
+while true; do
+  [ -f "$HOME/llm/llm.log" ] && mv -f "$HOME/llm/llm.log" "$HOME/llm/llm.log.1"
+  "$HOME/bin/start-llm" > "$HOME/llm/llm.log" 2>&1
+  echo "$(date '+%F %T') llama-server exited ($?), restarting in 10 s" >> "$HOME/llm/restarts.log"
+  sleep 10
+done

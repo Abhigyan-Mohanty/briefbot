@@ -1,0 +1,48 @@
+# briefbot settings. Copy to config.toml and keep that file private (chmod 600).
+
+notes_dir = "~/Desktop/Headlines"   # output: one note per week, e.g. "2026-W50 (Dec 07 - Dec 13).md"
+docs_dir  = "~/Desktop/Notes"       # input: your documents (.md .txt .pdf .docx .odt) added as context
+
+# ---------------------------------------------------------------------------------------
+# Mail sources: add one [[source]] block per mailbox. Three types:
+#
+#   gmail-web  Scrapes Gmail in a headless browser. Sign in once with `brief login <name>`.
+#              No app password needed. Reads sender, subject and the preview line; it never
+#              opens a message, so nothing gets marked as read.
+#   webmail    Scrapes any other webmail inbox page (custom-domain mail). Defaults fit
+#              Roundcube; override the CSS selectors below for other webmail apps.
+#              Run `brief login <name>` once: it saves your username/password in the GNOME
+#              keyring and signs in automatically on each fetch. Reads sender, subject, date.
+#   imap       Direct IMAP with an app password. Reads the full text, read-only. The most
+#              reliable option, and most custom-domain providers support it.
+# ---------------------------------------------------------------------------------------
+
+[[source]]
+name = "Gmail"
+type = "gmail-web"
+
+# [[source]]
+# name = "Work"
+# type = "webmail"
+# url  = "https://mail.example.com/"        # your webmail inbox URL
+# # Optional CSS selectors (Roundcube defaults shown):
+# # row            = "#messagelist tbody tr"
+# # from           = ".fromto .adr, .from .adr, td.fromto, td.from"
+# # subject        = ".subject a span, .subject a, td.subject"
+# # date           = ".date"
+# # snippet        = ""
+# # login_selector = "#rcmloginuser, input[type=password]"   # visible => signed out
+# # user_field / pass_field = login form inputs; list = inbox container ("#messagelist")
+
+# [[source]]
+# name = "Custom"
+# type = "imap"
+# host = "imap.example.com"                 # Gmail: imap.gmail.com
+# port = 993
+# user = "me@example.com"
+# password = ""                             # app password (Gmail: myaccount.google.com/apppasswords)
+# # or keep it in the GNOME keyring instead:
+# #   secret-tool store --label="brief custom" service loc-briefer account custom
+# # password_cmd = "secret-tool lookup service loc-briefer account custom"
+# folders = ["INBOX"]
+

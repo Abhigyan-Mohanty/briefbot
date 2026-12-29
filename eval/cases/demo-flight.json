@@ -1,0 +1,15 @@
+{
+  "id": "demo-flight",
+  "source": "Demo",
+  "from": "Ravi <ravi@mail.example>",
+  "subject": "Flight for the conference",
+  "date": "2026-12-06T20:00:00+05:30",
+  "body": "I booked our flights to Pune on 19 December, departing 06:45 from BLR. Can you confirm your ID details by tomorrow?",
+  "must": [
+    "2026-12-19",
+    "06:45",
+    "pune",
+    "2026-12-07"
+  ],
+  "forbid": []
+}

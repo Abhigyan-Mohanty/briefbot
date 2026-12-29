@@ -1,0 +1,2 @@
+You get a numbered list of items from the user's mail and notes. Some items describe the same event, deadline or request as an earlier item (for example a reminder email about the same meeting).
+Reply with JSON only: {"drop": [numbers]} listing every item that repeats an EARLIER item in the list. Keep the first mention. If nothing repeats, reply {"drop": []}.

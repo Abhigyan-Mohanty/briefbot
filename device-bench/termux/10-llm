@@ -1,0 +1,10 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Termux:Boot script, installed as ~/.termux/boot/10-llm: runs when the phone boots.
+# Keeps the CPU awake, starts sshd (port 8022), llama-server (port 8080) via ~/bin/llm-loop and the
+# phone agent (port 8090) via ~/bin/agent-loop; both loops restart their server if it exits.
+#   restart the model:  pkill -f "^$HOME/llm/llama-server "   (back within ~20 s)
+#   stop everything:    ~/bin/llm-stop     start again: sh ~/.termux/boot/10-llm
+termux-wake-lock
+pgrep -x sshd >/dev/null || sshd
+pgrep -f home/bin/llm-loop >/dev/null || setsid nohup "$HOME/bin/llm-loop" > /dev/null 2>&1 < /dev/null &
+pgrep -f home/bin/agent-loop >/dev/null || setsid nohup "$HOME/bin/agent-loop" > /dev/null 2>&1 < /dev/null &

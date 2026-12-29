@@ -1,0 +1,14 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Start llama-server on the phone (Termux). Installed as ~/bin/start-llm.
+# Listens on all interfaces (the phone's Wi-Fi); every API call needs the key in ~/.llm-key.
+# Log: ~/llm/llm.log    Stop: ~/bin/llm-stop
+# -b 256 (not 2048): llama-server only notices a cancelled request between batches; at ~16 tok/s a
+# 2048-token batch kept the model busy ~2 min after brief gave up on a request (e.g. /context switch).
+MODEL=${MODEL:-$HOME/llm/models/Qwen3.5-2B-Q4_0.gguf}   # 2B: better at tool calls (agent); 0.8B-Q8_0 also in llm/models
+termux-wake-lock 2>/dev/null
+cd "$HOME/llm" || exit 1
+pkill -f "^$HOME/llm/llama-server " 2>/dev/null && sleep 2
+exec "$HOME/llm/llama-server" -m "$MODEL" --alias briefer --host 0.0.0.0 --port 8080 \
+  --api-key-file "$HOME/.llm-key" --path "$HOME/llm/ui" \
+  -c 16384 -np 1 -t 8 -tb 8 -b 256 -ub 256 -fa on -ctk q8_0 -ctv q8_0 --reasoning off --prio 0 --poll 50 -dev none \
+  --cache-ram 256 --metrics --slot-save-path "$HOME/llm/slots"

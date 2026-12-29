@@ -1,0 +1,9 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Installed as ~/bin/llm-stop: stops the model and the agent with their restart loops (sshd keeps running).
+# Start again with: sh ~/.termux/boot/10-llm
+pkill -f home/bin/llm-loop
+pkill -f home/bin/agent-loop
+pkill -f "^$HOME/llm/llama-server "
+pkill -f "^python $HOME/agent/agent.py serve"
+sleep 1
+pgrep -f "^$HOME/llm/llama-server " >/dev/null && echo "llama-server still running" || echo "stopped"

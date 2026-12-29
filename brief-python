@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Terminal controls for briefbot. Run `brief` with no arguments for help.
+DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+exec "$DIR/.venv/bin/python" "$DIR/briefer.py" "$@"

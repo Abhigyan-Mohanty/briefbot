@@ -1,0 +1,7 @@
+usage: brief bench [-h] [--profile PROFILE] [--set KEY=VALUE] [--dry-run]
+
+options:
+  -h, --help         show this help message and exit
+  --profile PROFILE  apply [profiles.NAME] from tune.toml
+  --set KEY=VALUE    override a tune.toml value (repeatable)
+  --dry-run          only print the llama-bench command

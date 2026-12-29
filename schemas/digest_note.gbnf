@@ -1,0 +1,8 @@
+# Compact JSON for the digest stage (no whitespace: every generated token is content). At most 6 items.
+# Same shape as digest.json; llama.cpp's schema converter allows indentation, which costs ~1/3 more tokens.
+root   ::= "{\"items\":[" ( item ( "," item ){0,5} )? "]}"
+item   ::= "{\"type\":" type ",\"what\":" text ( ",\"date\":" date )? ( ",\"time\":" time )? ( ",\"who\":" text )? ( ",\"amount\":" text )? "}"
+type   ::= "\"event\"" | "\"deadline\"" | "\"action\"" | "\"info\""
+text   ::= "\"" [^"\\\n]{1,140} "\""
+date   ::= "\"" [0-9]{4} "-" [0-1] [0-9] "-" [0-3] [0-9] "\""
+time   ::= "\"" [0-2] [0-9] ":" [0-5] [0-9] "\""

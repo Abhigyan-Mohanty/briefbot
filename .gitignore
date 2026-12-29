@@ -1,0 +1,14 @@
+# Private: signed-in browser profiles, mail digests, logs, own settings
+/profiles/
+/.cache/
+/logs/
+/config.toml
+# Large or rebuilt: models, llama.cpp, browsers, builds
+/models/
+/bin/
+/.venv/
+/brief
+target/
+__pycache__/
+*.pyc
+*.gguf

@@ -1,0 +1,45 @@
+usage: brief [-h] COMMAND ...
+
+briefbot: a private weekly brief built from your mail and notes, by a local LLM (CLI only).
+
+Every night at 00:00 (and whenever you run `brief refresh`) it gathers this week's mail plus the documents
+in ~/Desktop/Notes, digests each new email once (cached), and rewrites this week's note in ~/Desktop/Headlines/.
+
+commands:
+  brief refresh [--demo] [--out DIR]   rebuild this week's note now (what the nightly job runs)
+  brief ask "QUESTION"                 one-shot question to your assistant
+  brief chat                           interactive assistant (/context /reset /refresh /set k=v /stats /config /quit)
+      --context plain|notes|all|agent  plain = just the model (default) · notes · all = mail + notes · agent = phone agent
+  brief agent ["REQUEST"]              the phone agent: check or do things on the phone (no request = interactive)
+      --status | --log [N] | --keys | --add-key NAME [--tools guest|all|a,b] | --remove-key NAME
+  brief digest [--rebuild] [--export F]  run the map stage only: show digest cache hits / misses
+  brief bench [--dry-run]              llama-bench sweep (models x threads x ubatch) -> table
+  brief eval [init --n 40]             score the digest stage on hand-checked emails in eval/cases/
+  brief config show|edit|cmd           resolved tune.toml + exact llama-server command line
+  brief fetch                          fetch from all mail sources and list results (no LLM)
+  brief login NAME                     sign in to a mail source (browser window, or username/password)
+  brief status | open | logs           sources and timer | open this week's note | nightly-run logs
+  brief enable | disable               turn the nightly 00:00 refresh on or off
+
+LLM commands take --profile NAME, --set section.key=value (repeatable) and --stats panel|plain|off.
+
+positional arguments:
+  COMMAND
+    refresh   rebuild this week's note now
+    ask       one-shot question to your assistant
+    chat      interactive assistant
+    agent     the phone agent: ask it to check or do things on the phone
+    digest    run the map stage only; show cache hits/misses
+    bench     llama-bench sweep from [bench] in tune.toml
+    eval      score the digest stage on eval/cases/
+    config    show or edit tune.toml
+    fetch     fetch mail from all sources and list it (no LLM)
+    login     sign in to a mail source
+    status    show sources, timer and current note
+    open      open this week's note
+    enable    turn on the nightly 00:00 refresh
+    disable   turn off the nightly refresh
+    logs      show recent nightly-run logs
+
+options:
+  -h, --help  show this help message and exit

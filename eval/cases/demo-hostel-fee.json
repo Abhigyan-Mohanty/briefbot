@@ -1,0 +1,14 @@
+{
+  "id": "demo-hostel-fee",
+  "source": "Demo",
+  "from": "Accounts Office <accounts@uni.example>",
+  "subject": "Hostel fee due Friday",
+  "date": "2026-12-07T10:00:00+05:30",
+  "body": "Dear student, the hostel fee of Rs 4,500 for January must be paid by Friday at the accounts counter.",
+  "must": [
+    "2026-12-11",
+    "4500",
+    "hostel fee"
+  ],
+  "forbid": []
+}

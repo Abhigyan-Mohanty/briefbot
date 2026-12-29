@@ -1,0 +1,17 @@
+usage: brief ask [-h] [--profile PROFILE] [--set KEY=VALUE] [--no-fetch]
+                 [--context {plain,notes,all,agent}]
+                 [question ...]
+
+positional arguments:
+  question              the question
+
+options:
+  -h, --help            show this help message and exit
+  --profile PROFILE     apply [profiles.NAME] from tune.toml
+  --set KEY=VALUE       override a tune.toml value (repeatable)
+  --no-fetch            use cached mail, don't fetch first
+  --context {plain,notes,all,agent}
+                        what the assistant sees: plain = just the model
+                        (default, [stage.chat] context), notes = your notes
+                        folder, all = mail and notes, agent = the phone agent
+                        (tools on the phone)

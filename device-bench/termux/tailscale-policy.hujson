@@ -1,0 +1,18 @@
+// Tailnet policy for the phone agent: paste into https://login.tailscale.com/admin/acls/file
+// (replace the whole file, or merge the "grants" into yours if you already changed it).
+//
+// - You (and every device signed in to your account) can reach everything, as before.
+// - People you share the phone with (Machines -> the phone -> Share) can reach ONLY the agent on port 8090:
+//   not SSH (8022), not the raw LLM (8080), not adb. Sharing works only for untagged machines: don't tag the phone.
+{
+	"grants": [
+		// your own devices: everything
+		{"src": ["autogroup:member"], "dst": ["*"], "ip": ["*"]},
+		// invited people: only the phone agent
+		{"src": ["autogroup:shared"], "dst": ["*"], "ip": ["8090"]},
+	],
+	"ssh": [
+		// Tailscale SSH (not used by the phone, which runs its own sshd on 8022)
+		{"action": "check", "src": ["autogroup:member"], "dst": ["autogroup:self"], "users": ["autogroup:nonroot", "root"]},
+	],
+}

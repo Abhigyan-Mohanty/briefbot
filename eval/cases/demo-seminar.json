@@ -1,0 +1,15 @@
+{
+  "id": "demo-seminar",
+  "source": "Demo",
+  "from": "Dr. Kavya Rao <kavya@inst.example>",
+  "subject": "Seminar moved to Thursday 3:30 pm",
+  "date": "2026-12-08T09:15:00+05:30",
+  "body": "Hi all, this week's lab seminar is moved to Thursday at 3:30 pm in Room B-204. Please send me your slides by Wednesday.",
+  "must": [
+    "2026-12-10",
+    "15:30",
+    "seminar",
+    "slides"
+  ],
+  "forbid": []
+}

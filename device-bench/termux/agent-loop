@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Installed as ~/bin/agent-loop: runs the phone agent (~/agent/agent.py, port 8090), restarting it if it exits.
+while true; do
+  python "$HOME/agent/agent.py" serve >> "$HOME/agent/server.log" 2>&1
+  echo "$(date '+%F %T') agent exited ($?), restarting in 10 s" >> "$HOME/agent/server.log"
+  sleep 10
+done

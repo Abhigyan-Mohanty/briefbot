@@ -1,0 +1,20 @@
+usage: brief agent [-h] [--profile PROFILE] [--set KEY=VALUE] [--status]
+                   [--log [N]] [--keys] [--add-key NAME] [--tools TOOLS]
+                   [--per-hour PER_HOUR] [--remove-key NAME]
+                   [question ...]
+
+positional arguments:
+  question             the request (none = interactive)
+
+options:
+  -h, --help           show this help message and exit
+  --profile PROFILE    apply [profiles.NAME] from tune.toml
+  --set KEY=VALUE      override a tune.toml value (repeatable)
+  --status             is the agent reachable; your keys
+  --log [N]            last N requests from its audit log
+  --keys               list access keys
+  --add-key NAME       make a key for someone (printed once)
+  --tools TOOLS        with --add-key: guest (default), all, or tool1,tool2
+  --per-hour PER_HOUR  with --add-key: request limit (default 30; all =
+                       unlimited)
+  --remove-key NAME    revoke someone's key

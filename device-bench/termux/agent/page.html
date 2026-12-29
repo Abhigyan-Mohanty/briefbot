@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone agent</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #fafafa; --card: #fff; --line: #d9d9de; --accent: #2f6fde; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #ececf1; --muted: #9a9aa3; --bg: #151517; --card: #1f1f23; --line: #34343a; --accent: #6b9cff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; min-height: 100vh; }
+  h1 { font-size: 18px; margin: 4px 0 12px; }
+  #log { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .msg { padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); white-space: pre-wrap; }
+  .you { align-self: flex-end; background: var(--accent); color: #fff; border: none; max-width: 85%; }
+  .steps { font: 12px/1.4 ui-monospace, monospace; color: var(--muted); margin-top: 6px; white-space: pre-wrap; }
+  .note { color: var(--muted); font-size: 13px; }
+  form { display: flex; gap: 8px; margin-top: 12px; position: sticky; bottom: 0; background: var(--bg); padding: 8px 0; }
+  input, textarea, button { font: inherit; color: inherit; }
+  textarea { flex: 1; resize: vertical; min-height: 44px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  button { padding: 0 16px; border-radius: 10px; border: none; background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #keybar { display: flex; gap: 8px; margin-bottom: 12px; }
+  #keybar input { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); }
+  #keybar button { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Phone agent</h1>
+  <div id="keybar">
+    <input id="key" type="password" placeholder="Your access key (pa-…)" autocomplete="off">
+    <button id="savekey" type="button">Save key</button>
+  </div>
+  <div id="log"><div class="note">Ask something. The phone is slow: answers take 20 s to a few minutes. The key stays in this browser.</div></div>
+  <form id="f">
+    <textarea id="q" placeholder="e.g. How much storage is free? · Save a note called shopping.txt with milk, eggs" required></textarea>
+    <button id="send">Send</button>
+  </form>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const history = [];
+  $("key").value = localStorage.getItem("agentKey") || "";
+  $("savekey").onclick = () => { localStorage.setItem("agentKey", $("key").value.trim()); $("savekey").textContent = "Saved"; };
+  function add(cls, text) {
+    const d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.textContent = text;
+    $("log").appendChild(d);
+    d.scrollIntoView({ behavior: "smooth", block: "end" });
+    return d;
+  }
+  $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("f").requestSubmit(); } });
+  $("f").onsubmit = async (e) => {
+    e.preventDefault();
+    const q = $("q").value.trim();
+    if (!q) return;
+    const key = $("key").value.trim();
+    add("you", q);
+    $("q").value = "";
+    $("send").disabled = true;
+    const box = add("", "Thinking on the phone…");
+    const t0 = Date.now();
+    try {
+      const r = await fetch("/v1/agent", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+                                         body: JSON.stringify({ query: q, history }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error((d.error && d.error.message) || r.statusText);
+      box.textContent = d.answer || "(no answer)";
+      if (d.steps && d.steps.length) {
+        const s = document.createElement("div");
+        s.className = "steps";
+        s.textContent = d.steps.map((x) => `→ ${x.tool}(${JSON.stringify(x.args)})`).join("\n");
+        box.appendChild(s);
+      }
+      const n = document.createElement("div");
+      n.className = "steps";
+      n.textContent = `${((Date.now() - t0) / 1000).toFixed(0)} s`;
+      box.appendChild(n);
+      history.push({ role: "user", content: q }, { role: "assistant", content: d.answer || "" });
+    } catch (err) {
+      box.textContent = "Error: " + err.message;
+    } finally {
+      $("send").disabled = false;
+    }
+  };
+</script>
+</body>
+</html>

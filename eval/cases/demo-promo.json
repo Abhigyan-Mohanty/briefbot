@@ -1,0 +1,10 @@
+{
+  "id": "demo-promo",
+  "source": "Demo",
+  "from": "ShopMart <offers@shopmart.example>",
+  "subject": "50% off this weekend only!",
+  "date": "2026-12-08T18:00:00+05:30",
+  "body": "Huge winter sale. Shop now and save on everything.",
+  "must": [],
+  "forbid": []
+}

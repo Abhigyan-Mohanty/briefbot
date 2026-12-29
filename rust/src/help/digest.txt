@@ -1,0 +1,12 @@
+usage: brief digest [-h] [--profile PROFILE] [--set KEY=VALUE]
+                    [--stats {panel,plain,off}] [--rebuild] [--export FILE]
+
+options:
+  -h, --help            show this help message and exit
+  --profile PROFILE     apply [profiles.NAME] from tune.toml
+  --set KEY=VALUE       override a tune.toml value (repeatable)
+  --stats {panel,plain,off}
+                        live stats display (default: auto)
+  --rebuild             digest everything again, ignoring the cache
+  --export FILE         write the digest cache as a JSONL training set (no
+                        LLM)
